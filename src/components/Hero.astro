@@ -1,0 +1,116 @@
+---
+import { Pause, Play } from '@lucide/astro';
+import { fleetRing } from '../brand/fleet.mjs';
+
+const { defs, body } = fleetRing('fleet-');
+// Each lead starts on a part of the drawing and ends beside its label.
+const leads = [
+  [[-240, -196], [-240, -356], [-225, -356]],
+  [[0, -66], [0, -356], [15, -356]],
+  [[278, -204], [342, -262], [398, -262]],
+  [[284, 136], [388, 260], [402, 260]],
+  [[-284, 136], [-388, 260], [-402, 260]],
+];
+const labels = [
+  { id: 'mac', title: 'Your Mac', text: 'Runs Macus' },
+  { id: 'hub', title: 'Opsmaru', text: 'Connects the fleet' },
+  { id: 'cloud', title: 'Your cloud', text: 'Virtual machines' },
+  { id: 'new', title: 'A new machine', text: 'Joins when ready' },
+  { id: 'linux', title: 'Your workstation', text: 'Runs Omacus on Linux' },
+];
+---
+<section class="landing" aria-labelledby="hero-heading">
+  <div class="copy">
+    <h1 id="hero-heading">Run every machine as one fleet.</h1>
+    <p class="lede">
+      Opsmaru will connect the computers you already have with virtual machines
+      in your own cloud. You and your agents use them all from one place.
+    </p>
+    <div class="actions">
+      <a href="#machines" class="pill">See how it works</a>
+      <a href="#status" class="pill pill-quiet">Where it is today</a>
+    </div>
+  </div>
+
+  <div class="scene">
+    <svg
+      viewBox="0 0 1440 660"
+      fill="none"
+      role="img"
+      aria-label="A ring marks what you own. Inside it, a Mac, a Linux workstation and two groups of cloud virtual machines all connect to Opsmaru in the middle. One virtual machine is still starting."
+    >
+      <defs set:html={defs} />
+      <g transform="translate(896 318) scale(.94)">
+        <g set:html={body} />
+        <g class="leads">
+          {leads.map((points) => (
+            <>
+              <path d={`M${points.map((p) => p.join(' ')).join('L')}`} />
+              <circle cx={points[0][0]} cy={points[0][1]} r="3.5" />
+            </>
+          ))}
+        </g>
+      </g>
+    </svg>
+    {labels.map(({ id, title, text }) => <p class={`callout ${id}`}><strong>{title}</strong><span>{text}</span></p>)}
+  </div>
+
+  <div class="caption">
+    <p>The ring marks what you own. Every machine you add joins inside it.</p>
+    <button type="button" data-motion-switch aria-label="Pause animation" hidden>
+      <Pause size={16} />
+      <Play size={16} />
+    </button>
+  </div>
+</section>
+
+<script>
+  // The pause button stops every looping animation on the page.
+  const button = document.querySelector<HTMLButtonElement>('[data-motion-switch]');
+  if (button) {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const paused = document.body.toggleAttribute('data-paused');
+      button.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+    });
+  }
+</script>
+
+<style>
+  .landing { position: relative; max-width: 90rem; margin-inline: auto; }
+  .copy { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 1.4rem; box-sizing: content-box; max-width: 36rem; padding: 2.75rem var(--gutter) 0; }
+  h1 { max-width: 8.2em; font-size: clamp(2.625rem, 4.9vw, 4.5rem); letter-spacing: -0.04em; line-height: 1.02; }
+  .copy .lede { max-width: 21em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+  .scene { position: relative; margin-top: -11rem; }
+  .scene svg { display: block; width: 100%; overflow: visible; }
+  .leads path { stroke: var(--muted); stroke-width: 1.2; }
+  .leads circle { fill: var(--ink); }
+  .callout { position: absolute; line-height: 1.25; white-space: nowrap; }
+  .callout strong { display: block; font-weight: 600; }
+  .callout span { color: var(--muted); font-size: 0.9rem; }
+  /* Shares of the 1440 by 660 drawing. */
+  .mac { left: 48.2%; top: -4.2%; }
+  .hub { left: 63.8%; top: -4.2%; }
+  .cloud { left: 88.8%; top: 9.3%; }
+  .new { left: 89.1%; top: 83.7%; }
+  .linux { right: 64.6%; top: 83.7%; text-align: right; }
+
+  .caption { display: flex; align-items: center; justify-content: center; gap: 0.75rem; padding: 1rem var(--gutter) 0; color: var(--muted); }
+  button { display: none; flex: none; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 99px; color: var(--muted); cursor: pointer; }
+  button:hover { background: var(--hover); color: var(--ink); }
+  button :global(svg:last-child),
+  :global([data-paused]) button :global(svg:first-child) { display: none; }
+  :global([data-paused]) button :global(svg:last-child) { display: block; }
+  @media (prefers-reduced-motion: no-preference) { button:not([hidden]) { display: grid; } }
+
+  /* Leaves room for the labels on the right. */
+  @media (max-width: 1240px) { .scene { width: 92%; margin-top: 4rem; } }
+  /* Small screens drop the labels and show the whole ring. */
+  @media (max-width: 900px) {
+    .copy { padding-top: 1.75rem; }
+    .scene { width: 132vw; left: 50%; margin-top: 1rem; transform: translateX(-62.2%); }
+    .callout, .leads { display: none; }
+  }
+</style>

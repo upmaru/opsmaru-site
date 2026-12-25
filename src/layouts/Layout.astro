@@ -1,7 +1,8 @@
 ---
-import '@fontsource-variable/inter';
-import '@fontsource-variable/space-grotesk';
 import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
 interface Props {
   title?: string;
   description?: string;
@@ -10,27 +11,29 @@ interface Props {
   imageAlt?: string;
 }
 const {
-  title = 'Opsmaru — The universal compute substrate for agents',
-  description = 'A safe place for agents to do real work. Opsmaru is building one compute interface for local and cloud sandboxes, with Incus as the universal control plane.',
+  title = 'Opsmaru | Run every machine as one fleet',
+  description = 'Opsmaru will bring your Macs, your Linux workstations and virtual machines in your own cloud accounts into one fleet that you and your agents can use.',
   noindex = false,
   image = '/images/social-card.png',
-  imageAlt = 'Opsmaru. The universal compute substrate for agents. Local to cloud, normalized by Incus.',
+  imageAlt = 'Opsmaru. Run every machine as one fleet. A Mac, a Linux workstation and cloud virtual machines connect to Opsmaru inside one ring.',
 } = Astro.props;
-// build.format 'file' emits /macus.html; canonical URLs use the clean path Workers serves.
+// build.format 'file' emits .html files. Canonical URLs use the clean path Workers serves.
 const cleanPath = Astro.url.pathname.replace(/\.html$/, '').replace(/(^|\/)index$/, '/');
 const canonical = new URL(cleanPath || '/', Astro.site);
 ---
 <!doctype html>
-<html lang="en" data-theme="night">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0f1729" />
+    <meta name="theme-color" content="#ffffff" />
+    <script is:inline src="/theme.js"></script>
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="icon" type="image/svg+xml" href="/images/opsmaru-logo.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Opsmaru" />
@@ -45,8 +48,9 @@ const canonical = new URL(cleanPath || '/', Astro.site);
     <title>{title}</title>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <slot />
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
     <script defer src="https://t.watchdog.io/w.js" data-site="wd_8b034864bbed4ea1b7fa"></script>
   </body>
 </html>

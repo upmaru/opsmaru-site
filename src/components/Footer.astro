@@ -1,0 +1,33 @@
+---
+import { EXOS, GITHUB, MACUS, MEETING, OMACUS, UPMARU } from './links';
+
+const links = [
+  { href: UPMARU, label: 'Upmaru' },
+  { href: MACUS, label: 'Macus' },
+  { href: OMACUS, label: 'Omacus' },
+  { href: EXOS, label: 'ExOS' },
+  { href: `${UPMARU}/docs`, label: 'Docs' },
+  { href: `${UPMARU}/blog`, label: 'Blog' },
+  { href: GITHUB, label: 'GitHub' },
+  { href: MEETING, label: 'Book a call' },
+];
+---
+<footer>
+  <div class="shell">
+    <p>
+      <img src="/images/opsmaru-logo.svg" width="26" height="26" alt="" />
+      © {new Date().getFullYear()} Upmaru, Inc. All rights reserved.
+    </p>
+    <nav aria-label="Footer">{links.map(({ href, label }) => <a href={href}>{label}</a>)}</nav>
+  </div>
+</footer>
+
+<style>
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+  div, p, nav { display: flex; flex-wrap: wrap; align-items: center; }
+  div { justify-content: space-between; gap: 0.75rem 2rem; padding-block: 1.75rem; }
+  p { gap: 0.75rem; flex-wrap: nowrap; }
+  nav { gap: 0 1.5rem; }
+  a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.3rem; }
+</style>

@@ -1,0 +1,65 @@
+---
+// A sketch of the fleet view with sample data. Each status has an icon, a word and a color.
+import { CircleCheck, ClockAlert, Hand, Laptop, LoaderCircle, Monitor, Server } from '@lucide/astro';
+
+const states = {
+  ready: { icon: CircleCheck, tone: 'ok' },
+  starting: { icon: LoaderCircle, tone: 'live' },
+  approval: { icon: Hand, tone: 'ask' },
+  stale: { icon: ClockAlert, tone: 'warn' },
+};
+const machines = [
+  { name: 'design-mac', icon: Laptop, kind: 'Mac with Macus', place: 'Your desk', state: 'ready', label: 'Ready' },
+  { name: 'workbench', icon: Monitor, kind: 'Linux with Omacus', place: 'Your office', state: 'approval', label: 'Needs your approval' },
+  { name: 'staging-1', icon: Server, kind: 'Virtual machine', place: 'AWS', state: 'ready', label: 'Ready' },
+  { name: 'staging-2', icon: Server, kind: 'Virtual machine', place: 'AWS', state: 'starting', label: 'Starting' },
+  { name: 'nightly-tests', icon: Server, kind: 'Virtual machine', place: 'DigitalOcean', state: 'stale', label: 'Last seen 14:02' },
+] as const;
+---
+<figure>
+  <table>
+    <caption class="sr-only">A sample fleet of five machines</caption>
+    <thead><tr><th scope="col">Machine</th><th scope="col" class="kind">Type</th><th scope="col" class="place">Where</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+      {machines.map(({ name, icon: Icon, kind, place, state, label }) => {
+        const { icon: Status, tone } = states[state];
+        return (
+          <tr>
+            <th scope="row"><span class="name"><Icon size={18} /><span>{name}<small>{kind} · {place}</small></span></span></th>
+            <td class="kind">{kind}</td>
+            <td class="place">{place}</td>
+            <td><span class={`status ${tone}`}><Status size={15} />{label}</span></td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+  <figcaption>A sketch with sample data. This view hasn’t been built yet.</figcaption>
+</figure>
+
+<style>
+  table { width: 100%; border: 1px solid var(--line); border-radius: 1rem; border-collapse: separate; border-spacing: 0; background: var(--raised); text-align: left; }
+  th, td { padding: 0.9rem 1.25rem; font-weight: 400; vertical-align: middle; }
+  thead th { color: var(--muted); font-size: 0.9rem; font-weight: 500; }
+  tbody :is(th, td) { border-top: 1px solid var(--line); }
+  .name { display: flex; align-items: center; gap: 0.75rem; font-weight: 600; }
+  .name :global(svg) { flex: none; }
+  small { display: none; color: var(--muted); font-size: 0.875rem; font-weight: 400; }
+  .kind, .place { color: var(--muted); }
+  .status { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.2rem 0.7rem 0.2rem 0.55rem; border-radius: 99px; font-size: 0.9rem; font-weight: 500; white-space: nowrap; }
+  .ok { background: var(--ok-tint); color: var(--ok); }
+  .live { background: var(--live-tint); color: var(--live); }
+  .ask { background: var(--ask-tint); color: var(--ask); }
+  .warn { background: var(--warn-tint); color: var(--warn); }
+  figcaption { margin-top: 0.85rem; color: var(--muted); font-size: 0.95rem; }
+  @media (max-width: 720px) {
+    .kind, .place { display: none; }
+    small { display: block; }
+    th, td { padding-inline: 0.9rem; }
+  }
+  @media (max-width: 400px) {
+    th, td { padding-inline: 0.65rem; }
+    .name { gap: 0.5rem; font-size: 0.95rem; }
+    .status { white-space: normal; border-radius: 0.7rem; line-height: 1.25; }
+  }
+</style>

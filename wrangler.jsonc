@@ -3,14 +3,14 @@
   "name": "opsmaru-site",
   "compatibility_date": "2026-11-13",
   "workers_dev": false,
-  "preview_urls": false,
+  "preview_urls": true,
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
   },
   // Workers Builds runs `npx wrangler preview` for non-production branches,
-  // which requires this block. Previews inherit the top-level assets; with
-  // preview_urls false they get no public workers.dev URL.
+  // which requires this block. Previews inherit the top-level assets, and
+  // preview_urls gives each one a public workers.dev URL.
   "previews": {},
   "routes": [
     { "pattern": "opsmaru.dev", "custom_domain": true }
