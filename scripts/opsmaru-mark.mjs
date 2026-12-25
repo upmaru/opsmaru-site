@@ -6,7 +6,7 @@ import { opsmaruSvg } from '../src/brand/opsmaru.mjs';
 
 const write = (path, data) => writeFileSync(new URL(`../public/${path}`, import.meta.url), data);
 const mark = opsmaruSvg('o');
-const small = opsmaruSvg('o', { glow: false });
+const small = opsmaruSvg('o', { small: true });
 write('images/opsmaru-logo.svg', `${mark}\n`);
 write('favicon.svg', `${small}\n`);
 

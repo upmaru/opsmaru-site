@@ -88,7 +88,7 @@ Colors, type and app icons come from the private `upmaru/design` repository. Do 
 npm run design -- v0.5.0
 ```
 
-The Opsmaru mark is drawn in `src/brand/opsmaru.mjs`: three machines joined in the shape of the original chevron, inside the Upmaru ring. After changing it, write the logo, favicons and touch icon again, then the social card:
+The Opsmaru mark is drawn in `src/brand/opsmaru.mjs`: the original folded chevron with three lights set into it, one for each machine, inside the Upmaru ring. The favicons, header and footer use `favicon.svg`, a version with larger lights and no glow. After changing it, write the logo, favicons and touch icon again, then the social card:
 
 ```sh
 npm run logo
