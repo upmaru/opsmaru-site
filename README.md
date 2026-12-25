@@ -40,7 +40,7 @@ The tests start a dedicated **local** Wrangler server on port 8791; that port mu
 - Compatibility date: `2026-11-13`
 - Workers observability and traces enabled
 - `workers.dev` disabled for production, and preview URLs enabled
-- An empty `previews` block, required by `npx wrangler preview`, which Workers Builds runs for non-production branches. Previews reuse the top-level assets. Each gets a `workers.dev` URL, which Cloudflare posts on the pull request. Anyone with the URL can open it, and Cloudflare tells search engines not to index it
+- An empty `previews` block, required by `npx wrangler preview`, which Workers Builds runs for non-production branches. Previews reuse the top-level assets. Each gets a `workers.dev` URL, which Cloudflare posts on the pull request. Anyone with the URL can open it, and Cloudflare tells search engines not to index it. `preview_urls` belongs to the Worker, so changing it takes effect on the next `npx wrangler deploy`, not on a preview build. To apply it without releasing the site, run `npx wrangler triggers deploy`
 
 This is an entirely pre-rendered Astro site. Per [Cloudflare's static Astro guidance](https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/#if-you-have-a-static-site), it does not need an SSR adapter, Worker handler, Node.js compatibility flag, runtime bindings, or secrets. Static requests do not execute application Worker code; do not expect custom application logs or spans for those requests.
 
