@@ -6,9 +6,8 @@ import { opsmaruSvg } from '../src/brand/opsmaru.mjs';
 
 const write = (path, data) => writeFileSync(new URL(`../public/${path}`, import.meta.url), data);
 const mark = opsmaruSvg('o');
-const small = opsmaruSvg('o', { small: true });
 write('images/opsmaru-logo.svg', `${mark}\n`);
-write('favicon.svg', `${small}\n`);
+write('favicon.svg', `${mark}\n`);
 
 const browser = await chromium.launch();
 try {
@@ -25,7 +24,7 @@ try {
   // favicon.ico holds PNGs at 16, 32 and 48.
   const sizes = [16, 32, 48];
   const images = [];
-  for (const size of sizes) images.push(await render(small, size));
+  for (const size of sizes) images.push(await render(mark, size));
   const head = Buffer.alloc(6 + 16 * sizes.length);
   head.writeUInt16LE(1, 2);
   head.writeUInt16LE(sizes.length, 4);

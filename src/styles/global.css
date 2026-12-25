@@ -96,4 +96,15 @@
   svg .flow { animation: flow 1.6s linear infinite; }
   [data-paused] svg .flow { animation-play-state: paused; }
   @keyframes flow { to { stroke-dashoffset: -56; } }
+
+  /* One light passes from machine to machine. Each fades out while the next fades in. */
+  .relay .light { animation: relay 3.6s ease-in-out infinite; }
+  .relay .light:nth-of-type(2) { animation-delay: -2.4s; }
+  .relay .light:nth-of-type(3) { animation-delay: -1.2s; }
+  [data-paused] .relay .light { animation-play-state: paused; }
+  @keyframes relay {
+    0%, 26% { opacity: 1; }
+    40%, 86% { opacity: 0; }
+    100% { opacity: 1; }
+  }
 }

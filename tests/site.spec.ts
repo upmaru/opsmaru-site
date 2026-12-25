@@ -80,6 +80,28 @@ test('animation can be paused and respects reduced motion', async ({ page }) => 
   expect(await flow.evaluate((element) => getComputedStyle(element).animationName)).toBe('none');
 });
 
+test('one light passes clockwise between the machines in the logo', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const lights = page.locator('.relay .light');
+  await expect(lights).toHaveCount(3);
+  // Left end, fold, right end, then the left end again.
+  const opacities = (time?: number) => lights.evaluateAll((elements, at) => elements.map((element) => {
+    if (at !== undefined) for (const animation of element.getAnimations()) { animation.pause(); animation.currentTime = at; }
+    return Math.round(Number(getComputedStyle(element).opacity));
+  }), time);
+  expect(await opacities(300)).toEqual([1, 0, 0]);
+  expect(await opacities(1500)).toEqual([0, 1, 0]);
+  expect(await opacities(2700)).toEqual([0, 0, 1]);
+  expect(await opacities(3900)).toEqual([1, 0, 0]);
+  await page.reload();
+  await page.getByRole('button', { name: 'Pause animation' }).click();
+  expect(await lights.evaluateAll((elements) => elements.map((element) => getComputedStyle(element).animationPlayState))).toEqual(['paused', 'paused', 'paused']);
+  // With reduced motion, every light stays on.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect(await opacities()).toEqual([1, 1, 1]);
+});
+
 // One test per width, so they can run at the same time.
 for (const width of [320, 390, 768, 901, 1024, 1241, 1440, 1920]) {
   test(`layout fits and text stays readable at ${width}px`, async ({ page }, testInfo) => {

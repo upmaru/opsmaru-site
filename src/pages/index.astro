@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import FleetList from '../components/FleetList.astro';
 import CloudProviders from '../components/CloudProviders.astro';
 import { launch } from '../brand/fleet.mjs';
+import { opsmaruSvg } from '../brand/opsmaru.mjs';
 import { EXOS, INCUS_LIBRARY, MACUS, MACUS_REGISTRATION, MEETING, OMACUS } from '../components/links';
 
 const views = [
@@ -139,7 +140,7 @@ const cloud = launch('launch-');
 
   <section class="talk" aria-labelledby="talk-heading">
     <div class="shell">
-      <img src="/images/opsmaru-logo.svg" width="180" height="180" alt="" loading="lazy" />
+      <div class="relay" set:html={opsmaruSvg('relay-', { size: 180, label: '', relay: true })} />
       <div>
         <h2 id="talk-heading">Tell us about the machines you run</h2>
         <a href={MEETING} class="pill">Book a call</a>
@@ -190,6 +191,8 @@ const cloud = launch('launch-');
 
   .talk { background: var(--panel); }
   .talk .shell { display: flex; align-items: center; gap: clamp(1.5rem, 6vw, 6rem); padding-block: clamp(3rem, 6vw, 5rem); }
+  .relay { flex: none; }
+  .relay :global(svg) { display: block; }
   .talk h2 { max-width: 12em; margin-bottom: 1.6rem; }
 
   @media (max-width: 1100px) {
@@ -203,6 +206,6 @@ const cloud = launch('launch-');
     .steps li:not(:last-child)::after { content: "↓" / ""; display: block; top: auto; right: auto; bottom: -1.75rem; left: 1.75rem; transform: none; line-height: 1.75rem; }
     .provision svg { max-width: 32rem; }
     .talk .shell { flex-direction: column; align-items: flex-start; }
-    .talk img { width: 6rem; height: auto; }
+    .relay :global(svg) { width: 6rem; height: auto; }
   }
 </style>
