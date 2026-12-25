@@ -1,0 +1,34 @@
+<!-- The same list as on upmaru.com. Wordmark from betterstack.com/cloud. Other marks from svgl.app. -->
+<aside aria-labelledby="providers-title">
+  <div>
+    <h3 id="providers-title">Planned cloud providers</h3>
+    <p>You’ll use your own accounts, and each provider will bill you directly.</p>
+  </div>
+  <ul>
+    <li><img src="/providers/aws.svg" alt="AWS" width="58" height="35" /></li>
+    <li><img src="/providers/google-cloud.svg" alt="" width="30" height="30" />Google Cloud</li>
+    <li><img src="/providers/better-stack.svg" alt="Better Stack" width="144" height="20" /></li>
+    <li><img src="/providers/digitalocean.svg" alt="" width="26" height="26" />DigitalOcean</li>
+  </ul>
+</aside>
+
+<style>
+  aside { display: flex; align-items: center; gap: 2.5rem; margin-top: 3.5rem; padding-top: 2.25rem; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.35rem; letter-spacing: -0.025em; }
+  p { max-width: 24rem; margin-top: 0.3rem; color: var(--muted); font-size: 1rem; text-wrap: pretty; }
+  ul { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  li { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
+  /* One ink for every logo, light or dark. */
+  img { filter: brightness(0); opacity: 0.85; }
+  :global([data-theme="dark"]) img { filter: brightness(0) invert(1); opacity: 0.92; }
+  /* Without JavaScript there is no data-theme, so follow the system. */
+  @media (prefers-color-scheme: dark) { :global(html:not([data-theme])) img { filter: brightness(0) invert(1); opacity: 0.92; } }
+  @media (max-width: 1100px) {
+    aside { flex-direction: column; align-items: stretch; gap: 1.5rem; }
+    p { max-width: none; }
+  }
+  @media (max-width: 720px) {
+    ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 0.75rem; }
+    img { max-width: 95%; }
+  }
+</style>

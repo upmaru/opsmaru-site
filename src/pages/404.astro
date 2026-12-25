@@ -1,13 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Icon from '../components/Icon.astro';
 ---
-<Layout title="Page not found — Opsmaru" noindex>
-  <main id="main" class="page-width not-found">
-    <a class="brand" href="/" aria-label="Opsmaru home"><img src="/images/opsmaru-logo.svg" width="34" height="34" alt="" /><span>opsmaru.</span></a>
-    <span class="eyebrow">404 / NO COMPUTE AT THESE COORDINATES</span>
-    <h1>This page is<br /><span class="gradient-text">off the grid.</span></h1>
-    <p>The page you’re looking for doesn’t exist. Head back to the platform to find your way.</p>
-    <a class="btn btn-primary" href="/">Back to Opsmaru <Icon name="arrow" size={18} /></a>
-  </main>
+<Layout title="Page not found | Opsmaru" noindex>
+  <section class="shell">
+    <h1>We couldn’t find that page</h1>
+    <p class="lede">The address may have changed. Macus and Omacus now have their own pages on <a class="text-link" href="https://upmaru.com/products">upmaru.com</a>.</p>
+    <a class="pill" href="/">Go to the Opsmaru home page</a>
+  </section>
 </Layout>
+
+<style>
+  section { display: grid; justify-items: start; gap: 1.4rem; padding-block: clamp(3rem, 9vw, 8rem); }
+  h1 { font-size: clamp(2.5rem, 5vw, 4.25rem); letter-spacing: -0.04em; line-height: 1.03; }
+  .lede { max-width: 34rem; }
+</style>
